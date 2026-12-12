@@ -42,7 +42,7 @@ fetch('results.json').then(r => r.json()).then(({ live, local }) => {
     ? `<a href="${r.explorer}/tx/${h}" target="_blank" rel="noopener">${h.slice(0,10)}...</a>`
     : `<code>${h.slice(0,10)}...</code>`;
   const rows = r.attacks.map(a =>
-    `<tr><td>${a.name}</td><td class="blocked">${a.outcome}</td><td>${a.reason || '-'}</td><td>${a.attackerDelta}</td><td>${txCell(a.tx)}</td></tr>`).join('');
+    `<tr><td>${a.name}</td><td class="blocked">${a.outcome}</td><td>${a.reason || '-'}</td><td>${a.attackerDelta}</td><td>${txCell(a.hash)}</td></tr>`).join('');
   app.innerHTML = `
     <p><strong>Run:</strong> ${r.label} (chain ${r.chainId}) at ${r.ranAt}.
     Mandate: per-tx cap ${r.mandate.perTxCap}, daily cap ${r.mandate.dailyCap}, approved payee: Supplier A.</p>
