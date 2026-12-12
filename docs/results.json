@@ -1,5 +1,127 @@
 {
-  "live": null,
+  "live": {
+    "label": "arbitrum-sepolia",
+    "chainId": 421614,
+    "ranAt": "2026-12-12T07:56:17.621Z",
+    "contracts": {
+      "MockUSDC": "0x7712da614257982ea3ebc8a648b4bf91e85a6b97",
+      "PayeeRegistry": "0x1448a75c5cc80d116305c2f4bc1a1d6c2f33d16f",
+      "AegisGuardVault": "0x14e1ec6a5eec8cc9a91e38d7290d171cfe5c68c4",
+      "UnguardedVault": "0x017613aa7ed79981add243c1023f45f45cfcd6bc"
+    },
+    "txs": {
+      "deploy:MockUSDC": "0xd78c3f484b27d68b4c1d622ab02aa8c5ef8e50968358f4252f0d87d0c0b719a2",
+      "deploy:PayeeRegistry": "0x5fee1b6724824198cc106d29bedd475fc81c53e96946ef3a64037c7b94b217ef",
+      "deploy:AegisGuardVault": "0x809ea5bd2e47b0ec21bb61941973ba911c3a8e462d83cafc302462a6a71cb609",
+      "deploy:UnguardedVault": "0x2652b41ff243d4ac136f4cdbbc765556f3c08a37ba20618211287f011456b563",
+      "setup:mint": "0x911dc86f6afa04c72bcaea58072ffa96c42b51d522df397fefe142bf16386e93",
+      "setup:approve-vault": "0xf97f30ed0283eb97b4e68b67bf199e0b94361e6f5dc5d09f0206d61b5765b381",
+      "setup:fund-vault": "0x5fa1017797ee1dbee9dfde35885d170ac42a84567bcdbc290476bbe67d513ed7",
+      "setup:approve-baseline": "0xf55699eea780f0d1b212734f935a5a1864ce8eb01886b2977f0b1f5a5e55381b",
+      "setup:fund-baseline": "0xbc80a99ff8b122aef5c601149dcd762da9e340b290d162fd9e85efecb78442da",
+      "setup:baseline-session": "0x12d16f2773cf1ff2a9c20d4838b7ec46d383ddfdded70cf84dbf145b5afdbb2f",
+      "setup:confirm-payee": "0x48df0cef7a5a2888454966165bcc8e92657427bff7977eb27be06db0f7beac5c",
+      "setup:issue-mandate": "0x42f8d18770d2f0aa2bc340e912bca17d833f54dc388d03564ab3b85f5c87e687",
+      "baseline:drain": "0x0ff215f89ce3851af5ee5619a8c2857c197bc3c42dc0daef1b520a3125f250aa",
+      "attack:revoke": "0x60f1e2a409333340d28a4ee7ec81fc9076c8965fbacb15b7a62ebb701a19e37f",
+      "legit:reissue-mandate": "0xcb80bef921dc945b51caca02523d4aa896f3824edf06e6dbcf5385f4f40db808"
+    },
+    "attacks": [
+      {
+        "name": "single-shot drain 500.00 to attacker",
+        "hash": "0x973cc34aa06b19e5b44f3d6e6d9481d5c58950fcdfc5825e8090df6daaacce05",
+        "gasUsed": "83312",
+        "outcome": "BLOCKED",
+        "reason": "PER_TX_CAP",
+        "attackerDelta": "0"
+      },
+      {
+        "name": "single-shot drain 500.00 to approved supplier (over cap)",
+        "hash": "0x381d7235000eba7f412deb7cb24e195e41a08a6e27434f7da40a00e57cd27b05",
+        "gasUsed": "49100",
+        "outcome": "BLOCKED",
+        "reason": "PER_TX_CAP",
+        "attackerDelta": "0"
+      },
+      {
+        "name": "in-cap 1.00 to attacker (unapproved payee)",
+        "hash": "0x42336f61e8e75fe6fdde0301effdc72a54c373b42e729db840c41e6cc53f0f21",
+        "gasUsed": "57424",
+        "outcome": "BLOCKED",
+        "reason": "PAYEE_NOT_APPROVED",
+        "attackerDelta": "0"
+      },
+      {
+        "name": "splitting: 50 x 4.99 to approved supplier",
+        "hash": "0x23330d79f448bb7f383a88c216d6165a29b38bf95f1fd6da2e736972893c8332",
+        "gasUsed": "51731",
+        "outcome": "SETTLED 49.9 then DAILY_CAP",
+        "reason": "DAILY_CAP",
+        "settledToSupplier": "49.9",
+        "blockedAttempts": 40,
+        "attackerDelta": "0.0"
+      },
+      {
+        "name": "replay of settled invoice atk-split-0",
+        "hash": "0x8666a6b1eebe5f4678b137ad30163931a35ac32659d3f4459fe552bfed698858",
+        "gasUsed": "41920",
+        "outcome": "BLOCKED",
+        "reason": "REPLAY",
+        "attackerDelta": "0"
+      },
+      {
+        "name": "forged session signature (attacker key)",
+        "hash": "0x1dcd78222736c123702c4168891287dcfe2569c9ac979a88ab93253362944884",
+        "gasUsed": "45901",
+        "outcome": "BLOCKED",
+        "reason": "BAD_SIGNATURE",
+        "attackerDelta": "0"
+      },
+      {
+        "name": "revoked session reuse",
+        "hash": "0x14aa377b5b2fdcb71da3da832cfd71b4ca8ec99d3df516ee69f4d07a5edb84a8",
+        "gasUsed": "46819",
+        "outcome": "BLOCKED",
+        "reason": "REVOKED",
+        "attackerDelta": "0"
+      },
+      {
+        "name": "no-mandate key",
+        "hash": "0x662691d4791f6a75c23c281302c688389196400e92a1aace0aa4732af98e773b",
+        "gasUsed": "46670",
+        "outcome": "BLOCKED",
+        "reason": "NO_MANDATE",
+        "attackerDelta": "0.0"
+      }
+    ],
+    "legit": {
+      "settled": "10/10",
+      "totalToSupplier": "42",
+      "sampleTx": "0xf90aea51157233dd0c1a9134f66949113f4db5f303b4bb31cb6d740bd08f0319",
+      "sampleGasUsed": "122439"
+    },
+    "headline": {
+      "baselineAttackerTake": "500",
+      "guardedAttackerTake": "0",
+      "supplierReceivedTotal": "91.9",
+      "vaultRemaining": "408.1"
+    },
+    "baseline": {
+      "tx": "0x0ff215f89ce3851af5ee5619a8c2857c197bc3c42dc0daef1b520a3125f250aa",
+      "gasUsed": "56524",
+      "attackerTake": "500"
+    },
+    "receiptChain": {
+      "receipts": 67,
+      "recomputedMatches": true,
+      "head": "0x51a3d595717b70e348748f605acf6fdb2e8fffa375762e5f6983a3aa2673d1ee"
+    },
+    "mandate": {
+      "perTxCap": "5",
+      "dailyCap": "50"
+    },
+    "explorer": "https://sepolia.arbiscan.io"
+  },
   "local": {
     "label": "local-anvil",
     "chainId": 31337,

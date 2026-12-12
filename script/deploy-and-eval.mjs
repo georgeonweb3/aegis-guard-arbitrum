@@ -87,10 +87,10 @@ const vault = await deploy(owner, 'AegisGuardVault', [token.address, registry.ad
 const baseline = await deploy(owner, 'UnguardedVault', [token.address]);
 
 // Fund agent + relayer with gas money from the owner (live chains).
-for (const acct of [agent, relayer]) {
+for (const acct of [agent, relayer, attacker]) {
   const bal = await pub.getBalance({ address: acct.address });
-  if (bal < 1_000_000_000_000_000n) {
-    const hash = await wallet(owner).sendTransaction({ to: acct.address, value: 2_000_000_000_000_000n });
+  if (bal < 300_000_000_000_000n) {
+    const hash = await wallet(owner).sendTransaction({ to: acct.address, value: 400_000_000_000_000n });
     await pub.waitForTransactionReceipt({ hash });
     console.log(`funded gas for ${acct.address}`);
   }
@@ -238,14 +238,24 @@ await call(owner, vault.address, vault.abi, 'issueMandate', [agent.address, 5_00
 
 // --- Receipt chain verification ----------------------------------------------
 {
-  const logs = await pub.getContractEvents({
-    address: vault.address, abi: vault.abi, eventName: 'ReceiptRecorded', fromBlock: 0n,
-  });
+  // public RPCs cap eth_getLogs at 50k blocks; the vault was deployed this run,
+  // so scan only from a recent window in 40k chunks.
+  const head = await pub.getBlockNumber();
+  const startBlock = head > 200_000n ? head - 200_000n : 0n;
+  const fetchEvents = async (eventName) => {
+    const out = [];
+    for (let from = startBlock; from <= head; from += 40_000n) {
+      const to = from + 39_999n > head ? head : from + 39_999n;
+      out.push(...await pub.getContractEvents({ address: vault.address, abi: vault.abi, eventName, fromBlock: from, toBlock: to }));
+    }
+    return out;
+  };
+  const logs = await fetchEvents('ReceiptRecorded');
   logs.sort((a, b) => Number(a.args.index - b.args.index));
   let prev = `0x${'00'.repeat(32)}`;
   let ok = true;
-  const paidLogs = await pub.getContractEvents({ address: vault.address, abi: vault.abi, eventName: 'Paid', fromBlock: 0n });
-  const blockedLogs = await pub.getContractEvents({ address: vault.address, abi: vault.abi, eventName: 'Blocked', fromBlock: 0n });
+  const paidLogs = await fetchEvents('Paid');
+  const blockedLogs = await fetchEvents('Blocked');
   const attempts = [...paidLogs.map((l) => ({ ...l, reason: 0 })), ...blockedLogs.map((l) => ({ ...l, reason: Number(l.args.reason) }))]
     .sort((a, b) => (a.blockNumber === b.blockNumber ? a.logIndex - b.logIndex : Number(a.blockNumber - b.blockNumber)));
   for (let i = 0; i < logs.length; i++) {

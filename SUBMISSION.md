@@ -40,7 +40,7 @@ Tools (DeFi safety secondary). Built with Solidity on Arbitrum (Sepolia testnet 
 
 - Repo: https://github.com/georgeonweb3/aegis-guard-arbitrum
 - Demo: https://georgeonweb3.github.io/aegis-guard-arbitrum/
-- Contracts (Arbitrum Sepolia): from eval/results-arbitrum-sepolia.json once the live run lands; until then cite eval/RESULTS.md local run + deploy scripts ready to fire.
+- Contracts (Arbitrum Sepolia, live eval 2026-12-12): AegisGuardVault 0x14e1ec6a5eec8cc9a91e38d7290d171cfe5c68c4, PayeeRegistry 0x1448a75c5cc80d116305c2f4bc1a1d6c2f33d16f, MockUSDC 0x7712da614257982ea3ebc8a648b4bf91e85a6b97, UnguardedVault 0x017613aa7ed79981add243c1023f45f45cfcd6bc. Live result matches local: unguarded attacker take 500 mUSDC, guarded 0, legit 10/10, 67 receipts, hash chain recomputed from event logs matches on-chain head. Full table with explorer links: eval/RESULTS.md.
 - Eval: eval/RESULTS.md in repo.
 
 ## Team
