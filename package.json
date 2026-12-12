@@ -1,0 +1,14 @@
+{
+  "name": "aegis-guard-arbitrum",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Spend-control vault for AI agents on Arbitrum: deterministic mandate enforcement with on-chain refusal evidence.",
+  "scripts": {
+    "eval:local": "node script/deploy-and-eval.mjs --rpc http://127.0.0.1:8545 --label local-anvil --keys ../hidden_files/burner.env --out eval/results-local.json",
+    "eval:sepolia": "node script/deploy-and-eval.mjs --rpc https://sepolia-rollup.arbitrum.io/rpc --label arbitrum-sepolia --keys ../hidden_files/burner.env --out eval/results-arbitrum-sepolia.json"
+  },
+  "dependencies": {
+    "viem": "^2.58.13"
+  }
+}
